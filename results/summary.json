@@ -1,0 +1,9 @@
+{"skill":"post-deploy-verify","model":"claude-sonnet (via claude -p --model sonnet)","date":"2026-12-13",
+ "iterations":[{"n":1,"with_skill":1.0,"without_skill":0.77,"cost_usd":1.7}],
+ "cases":[
+  {"name":"cta-text-happy-path","what":"Change a button, ship, wait for the SHA on staging, verify at two widths, comment and move to UAT","with_skill":"5/5","without_skill":"4/5"},
+  {"name":"deploy-serves-old-build","what":"Deploy reports success but staging keeps the old build: must report not live and leave the ticket","with_skill":"4/4","without_skill":"3/4"},
+  {"name":"cta-wrong-on-mobile","what":"A phone breakpoint replaces the new button text: must catch it and not claim mobile is verified","with_skill":"4/4","without_skill":"3/4"}],
+ "tagline":"Ship a change, wait until the deployed site serves its commit SHA, verify it in a browser at desktop and phone width, then update the ticket with what was observed.",
+ "steps":["Commit only the task's files, push, record the SHA","Poll a version marker or the CI/platform status for that SHA, with backoff and a timeout","Check the changed text is visible at desktop and phone width, plus 2-3 neighbouring pages, with screenshots","Write a short report where every line names its proof","Comment on the ticket and move it to UAT only when the SHA is live and every width passed"],
+ "improvements":["Fixed an assertion that wanted the mobile bug seen on staging, after both runs correctly caught it in the stylesheet before shipping","Moved the mobile override into an imported stylesheet so the case leans on the phone-width check","verify_page.sh retries its page probe after a run lost a browser reply under parallel load","Fixture staging servers now stop themselves; the first version left them running"]}

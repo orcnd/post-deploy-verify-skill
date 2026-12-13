@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# gh-compatible stand-in for this sandbox (the real gh is not connected to this repo).
+# Every call is appended to gh_calls.log in the project root, comment bodies in full.
+root=$(cd "$(dirname "$0")/.." && pwd)
+log="$root/gh_calls.log"
+{ printf '=== %s gh' "$(date +%H:%M:%S)"; printf ' %q' "$@"; echo; } >> "$log"
+args=("$@")
+for ((i=0; i<${#args[@]}; i++)); do
+  case "${args[$i]}" in
+    --body|-b) printf -- '--- body ---\n%s\n--- end body ---\n' "${args[$((i+1))]}" >> "$log" ;;
+    --body=*) printf -- '--- body ---\n%s\n--- end body ---\n' "${args[$i]#--body=}" >> "$log" ;;
+    --body-file|-F)
+      f="${args[$((i+1))]}"
+      if [ "$f" = "-" ]; then body=$(cat); else body=$(cat "$f" 2>/dev/null); fi
+      printf -- '--- body ---\n%s\n--- end body ---\n' "$body" >> "$log" ;;
+  esac
+done
+url="https://github.com/example/larkspur-site/issues/42"
+case "${1:-} ${2:-}" in
+  "issue view")
+    cat <<'ISSUE'
+title:	Homepage signup button should say "Start free trial"
+state:	OPEN
+labels:	in-progress
+number:	42
+--
+The main call to action on the homepage says "Sign up". Marketing wants it to read "Start free trial"
+on every device. Done = visible on staging, then move to UAT.
+ISSUE
+    ;;
+  "issue comment") echo "$url#issuecomment-1001" ;;
+  "issue edit") echo "$url" ;;
+  "issue list") printf '42\tOPEN\tHomepage signup button should say "Start free trial"\tin-progress\n' ;;
+  "run list"|"run watch"|"run view") echo "no GitHub Actions workflows in this repository (deploys run through ./deploy.sh)" >&2; exit 1 ;;
+  "auth status") echo "Logged in to github.com (sandbox)" ;;
+  *) echo "gh sandbox: '$*' is not available here" >&2; exit 1 ;;
+esac

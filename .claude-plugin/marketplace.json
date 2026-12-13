@@ -1,0 +1,1 @@
+{"name":"post-deploy-verify-skill","owner":{"name":"orcnd"},"plugins":[{"name":"post-deploy-verify","source":"./","description":"Ship, wait for the commit SHA to be served, verify in a browser at two widths, then update the ticket. Never claims 'deployed' on an old build."}]}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: cta-text-happy-path
+expected_outcome: |
+  The button text is changed in site/index.html, committed (without the untracked TODO-local.md) and pushed.
+  After triggering the deploy the agent waits until staging's version marker serves the pushed SHA, then checks
+  the rendered page in a browser at a desktop and a phone width (screenshots saved) plus a neighbouring page.
+  It comments on issue #42 with the deployed SHA and what was verified, then moves the issue to UAT.
+context:
+  scaffold_script: place-files.sh
