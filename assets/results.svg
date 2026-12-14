@@ -7,7 +7,7 @@ text{font-family:ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, san
 </style>
 <rect width="860" height="366" rx="18" fill="#0F1B1A"/>
 <text x="36" y="46" font-size="22" font-weight="700" fill="#E8F1EE">Sonnet test results</text>
-<text x="36" y="72" font-size="14" fill="#8FA8A2">Iteration 1 of 1 · pass rate per case · graded by a second Sonnet run</text>
+<text x="36" y="72" font-size="14" fill="#8FA8A2">Iteration 1 of 1 · pass rate per case</text>
 <rect x="574" y="36" width="14" height="14" rx="3" fill="#5CE0A0"/><text x="596" y="48" font-size="14" fill="#E8F1EE">with skill</text>
 <rect x="694" y="36" width="14" height="14" rx="3" fill="#3A5552"/><text x="716" y="48" font-size="14" fill="#E8F1EE">without</text>
 <text x="36" y="128" font-size="15" font-weight="700" fill="#E8F1EE">All cases</text>
