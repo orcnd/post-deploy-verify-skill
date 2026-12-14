@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="post-deploy-verify logo: a heartbeat trace on a monitor">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#0F1B1A"/>
+  <rect x="12" y="12" width="104" height="104" rx="18" fill="none" stroke="#3A5552" stroke-width="3"/>
+  <path d="M20 70H42L50 54L60 94L72 30L82 70H96" fill="none" stroke="#5CE0A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="104" cy="70" r="7" fill="#5CE0A0"/>
+</svg>

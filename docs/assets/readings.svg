@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="Three readings from wait_for_version.sh: LIVE, NOT LIVE, UNREACHABLE, and what happens to the ticket in each">
+  <style>
+    text{font-family:ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#3A5552" stroke-opacity=".35" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="440" rx="20" fill="#0F1B1A"/>
+  <text x="48" y="58" font-size="24" font-weight="600" fill="#E8F1EE">A green pipeline is not a pulse</text>
+  <text x="48" y="86" font-size="15" fill="#8FA8A2">The deployed site must serve the pushed SHA. wait_for_version.sh gives one of three readings.</text>
+  <rect x="48" y="116" width="1184" height="88" rx="10" fill="#132321" stroke="#5CE0A0" stroke-width="2"/>
+  <text x="72" y="156" class="mono" font-size="18" font-weight="700" fill="#5CE0A0">LIVE</text>
+  <text x="72" y="182" class="mono" font-size="14" fill="#8FA8A2">exit 0</text>
+  <rect x="240" y="126" width="290" height="68" rx="4" fill="url(#grid)"/>
+  <path d="M250 172H300l8 -9l10 22l12 -52l10 38H420l8 -9l10 22l12 -52l10 38H520" fill="none" stroke="#5CE0A0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="556" y="156" font-size="16" fill="#E8F1EE">marker serves the new SHA</text>
+  <text x="556" y="182" font-size="15" fill="#5CE0A0">verify, then comment and move to UAT</text>
+  <rect x="48" y="216" width="1184" height="88" rx="10" fill="#132321" stroke="#3A5552" stroke-width="1.5"/>
+  <text x="72" y="256" class="mono" font-size="18" font-weight="700" fill="#E8F1EE">NOT LIVE</text>
+  <text x="72" y="282" class="mono" font-size="14" fill="#8FA8A2">exit 1</text>
+  <rect x="240" y="226" width="290" height="68" rx="4" fill="url(#grid)"/>
+  <path d="M250 272H520" stroke="#8FA8A2" stroke-width="3" stroke-linecap="round"/>
+  <text x="556" y="256" font-size="16" fill="#E8F1EE">old SHA at the timeout, even if the pipeline is green</text>
+  <text x="556" y="282" font-size="15" fill="#8FA8A2">report what was served; ticket stays</text>
+  <rect x="48" y="316" width="1184" height="88" rx="10" fill="#132321" stroke="#3A5552" stroke-width="1.5"/>
+  <text x="72" y="356" class="mono" font-size="18" font-weight="700" fill="#E8F1EE">UNREACHABLE</text>
+  <text x="72" y="382" class="mono" font-size="14" fill="#8FA8A2">exit 3</text>
+  <rect x="240" y="326" width="290" height="68" rx="4" fill="url(#grid)"/>
+  <path d="M250 372H520" stroke="#3A5552" stroke-width="3" stroke-dasharray="4 10" stroke-linecap="round"/>
+  <text x="556" y="356" font-size="16" fill="#E8F1EE">no successful response for the whole wait</text>
+  <text x="556" y="382" font-size="15" fill="#8FA8A2">report it; ticket stays</text>
+</svg>
